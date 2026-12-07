@@ -13,11 +13,11 @@ class $modify(MyOptionsLayer, OptionsLayer) {
         std::ignore = self.setHookPriority("OptionsLayer::customSetup", Priority::LatePost);
     }
 
-    void updateZOrder(CCNode* node, ZStringView id, int order) {
+    void updateOrder(CCNode* node, ZStringView id, int order) {
         auto child = node->getChildByID(id);
         if (!child) return;
 
-        child->setZOrder(order);
+        child->setOrderOfArrival(order);
     }
 
     void customSetup() {
@@ -34,7 +34,6 @@ class $modify(MyOptionsLayer, OptionsLayer) {
 
             auto parentalBtn = static_cast<CCMenuItemSpriteExtra*>(optionsMenu->getChildByID("parental-button"));
             if (parentalBtn) {
-                parentalBtn->setZOrder(5);
                 auto btnSprite = static_cast<ButtonSprite*>(parentalBtn->getNormalImage());
                 btnSprite->m_width = 78.f;
                 btnSprite->setString("Parent");
@@ -49,14 +48,16 @@ class $modify(MyOptionsLayer, OptionsLayer) {
             });
 
             textureLoaderBtn->setID("texture-loader-button"_spr);
-            textureLoaderBtn->setZOrder(3);
 
             optionsMenu->addChild(textureLoaderBtn);
 
-            updateZOrder(optionsMenu, "how-to-play-button", 1);
-            updateZOrder(optionsMenu, "options-button", 2);
-            updateZOrder(optionsMenu, "rate-button", 4);
-            updateZOrder(optionsMenu, "help-button", 6);
+            updateOrder(optionsMenu, "account-button", 0);
+            updateOrder(optionsMenu, "how-to-play-button", 1);
+            updateOrder(optionsMenu, "options-button", 2);
+            updateOrder(optionsMenu, "texture-loader-button"_spr, 3);
+            updateOrder(optionsMenu, "rate-button", 4);
+            updateOrder(optionsMenu, "parental-button", 5);
+            updateOrder(optionsMenu, "help-button", 6);
 
             optionsMenu->updateLayout();
         }

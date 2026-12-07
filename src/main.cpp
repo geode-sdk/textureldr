@@ -13,30 +13,55 @@ class $modify(MyOptionsLayer, OptionsLayer) {
         std::ignore = self.setHookPriority("OptionsLayer::customSetup", Priority::LatePost);
     }
 
+    void updateOrder(CCNode* node, ZStringView id, int order) {
+        auto child = node->getChildByID(id);
+        if (!child) return;
+
+        child->setZOrder(0);
+        child->setOrderOfArrival(order);
+    }
+
     void customSetup() {
         OptionsLayer::customSetup();
-        if (CCNode* optionsMenu = m_mainLayer->getChildByID("options-menu")) {
+
+        auto optionsMenu = m_mainLayer->getChildByID("options-menu");
+        if (optionsMenu) {
             if (optionsMenu->getChildByID("graphics-button")) return;
 
-            auto* buttonSprite = ButtonSprite::create(
-                "Textures", 130, true, "goldFont.fnt", "GJ_button_01.png", 32, 1
+            auto songsBtn = optionsMenu->getChildByID("songs-button");
+            if (songsBtn) {
+                songsBtn->setVisible(false);
+            }
+
+            auto parentalBtn = static_cast<CCMenuItemSpriteExtra*>(optionsMenu->getChildByID("parental-button"));
+            if (parentalBtn) {
+                auto btnSprite = static_cast<ButtonSprite*>(parentalBtn->getNormalImage());
+                btnSprite->m_width = 78.f;
+                btnSprite->setString("Parent");
+            }
+
+            auto buttonSprite = ButtonSprite::create(
+                "Textures", 130.f, true, "goldFont.fnt", "GJ_button_01.png", 32, 1
             );
 
-            auto* textureLoaderBtn = CCMenuItemSpriteExtra::create(
-                buttonSprite, this, menu_selector(MyOptionsLayer::onTextureLdr)
-            );
+            auto textureLoaderBtn = CCMenuItemExt::createSpriteExtra(buttonSprite, [] (auto sender) {
+                PackSelectPopup::create()->show();
+            });
+
             textureLoaderBtn->setID("texture-loader-button"_spr);
 
-            if (CCNode* optionsButton = optionsMenu->getChildByID("options-button")) {
-                optionsMenu->insertAfter(textureLoaderBtn, optionsButton);
-            }
+            optionsMenu->addChild(textureLoaderBtn);
+
+            updateOrder(optionsMenu, "account-button", 0);
+            updateOrder(optionsMenu, "how-to-play-button", 1);
+            updateOrder(optionsMenu, "options-button", 2);
+            updateOrder(optionsMenu, "texture-loader-button"_spr, 3);
+            updateOrder(optionsMenu, "rate-button", 4);
+            updateOrder(optionsMenu, "parental-button", 5);
+            updateOrder(optionsMenu, "help-button", 6);
 
             optionsMenu->updateLayout();
         }
-    }
-
-    void onTextureLdr(CCObject*) {
-        PackSelectPopup::create()->show();
     }
 };
 
@@ -44,27 +69,33 @@ class $modify(MyVideoOptionsLayer, VideoOptionsLayer) {
     bool init() {
         if (!VideoOptionsLayer::init()) return false;
 
-        for (CCNode* child : CCArrayExt<CCNode*>(m_buttonMenu->getChildren())) {
-            if (auto* btn = typeinfo_cast<CCMenuItemSpriteExtra*>(child)) {
-                if (auto* btnSpr = btn->getChildByType<ButtonSprite*>(0)) {
-                    if (std::string_view(btnSpr->m_label->getString()) == "Advanced") {
-                        auto* buttonSprite = ButtonSprite::create(
-                            "Textures", 60, true, "goldFont.fnt", "GJ_button_04.png", 25, 0.5f
-                        );
+        for (auto child : m_buttonMenu->getChildrenExt()) {
+            auto btn = typeinfo_cast<CCMenuItemSpriteExtra*>(child);
+            if (!btn) continue;
 
-                        auto* textureLoaderBtn = CCMenuItemSpriteExtra::create(
-                            buttonSprite, this, menu_selector(MyVideoOptionsLayer::onTextureLdr)
-                        );
-                        textureLoaderBtn->setID("texture-loader-button"_spr);
+            auto btnSpr = typeinfo_cast<ButtonSprite*>(btn->getNormalImage());
+            if (!btnSpr) continue;
 
-                        textureLoaderBtn->setPositionX(btn->getPositionX());
-                        textureLoaderBtn->setPositionY(btn->getPositionY() - 30);
+            if (std::string_view(btnSpr->m_label->getString()) != "Advanced") continue;
 
-                        m_buttonMenu->addChild(textureLoaderBtn);
-                    }
-                }
-            }
+            auto textureBtnSpr = ButtonSprite::create(
+                "Textures", 60, 0, 0.6f, false, "goldFont.fnt", "GJ_button_04.png", 25.f
+            );
+
+            auto textureLoaderBtn = CCMenuItemExt::createSpriteExtra(textureBtnSpr, [] (auto sender) {
+                PackSelectPopup::create()->show();
+            });
+
+            textureLoaderBtn->setID("texture-loader-button"_spr);
+
+            textureLoaderBtn->setPositionX(btn->getPositionX());
+            textureLoaderBtn->setPositionY(btn->getPositionY() - 30);
+
+            m_buttonMenu->addChild(textureLoaderBtn);
+
+            break;
         }
+
         return true;
     }
 

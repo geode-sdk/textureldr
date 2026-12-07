@@ -1,6 +1,7 @@
 #include "PackSelectPopup.hpp"
 #include <Geode/ui/General.hpp>
 #include <Geode/ui/Notification.hpp>
+#include <Geode/ui/ScrollLayer.hpp>
 #include <Geode/utils/cocos.hpp>
 #include <Geode/modify/MenuLayer.hpp>
 #include <Geode/binding/CCMenuItemSpriteExtra.hpp>
@@ -8,7 +9,6 @@
 #include <Geode/binding/ButtonSprite.hpp>
 #include "PackManager.hpp"
 #include "PackNode.hpp"
-#include "BoundedScrollLayer.hpp"
 
 // go back to options after apply
 static bool s_openPackSelectPopup = false;
@@ -114,7 +114,7 @@ bool PackSelectPopup::init() {
     availableListBG->setID("available-list-background");
     m_mainLayer->addChild(availableListBG);
 
-    m_availableList = BoundedScrollLayer::create(LAYER_SIZE * scale);
+    m_availableList = geode::ScrollLayer::create(LAYER_SIZE * scale);
     m_availableList->m_contentLayer->setLayout(
         SimpleColumnLayout::create()
         ->setMainAxisDirection(AxisDirection::TopToBottom)
@@ -148,7 +148,7 @@ bool PackSelectPopup::init() {
     appliedListBG->setID("applied-list-background");
     m_mainLayer->addChild(appliedListBG);
 
-    m_appliedList = BoundedScrollLayer::create(LAYER_SIZE * scale);
+    m_appliedList = geode::ScrollLayer::create(LAYER_SIZE * scale);
     m_appliedList->m_contentLayer->setLayout(
         SimpleColumnLayout::create()
             ->setMainAxisDirection(AxisDirection::TopToBottom)

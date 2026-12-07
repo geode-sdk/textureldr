@@ -26,7 +26,7 @@ class $modify(MyOptionsLayer, OptionsLayer) {
 
         auto optionsMenu = m_mainLayer->getChildByID("options-menu");
         if (optionsMenu) {
-            //if (optionsMenu->getChildByID("graphics-button")) return;
+            if (optionsMenu->getChildByID("graphics-button")) return;
 
             auto songsBtn = optionsMenu->getChildByID("songs-button");
             if (songsBtn) {

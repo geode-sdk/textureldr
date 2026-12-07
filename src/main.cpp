@@ -17,6 +17,7 @@ class $modify(MyOptionsLayer, OptionsLayer) {
         auto child = node->getChildByID(id);
         if (!child) return;
 
+        child->setZOrder(0);
         child->setOrderOfArrival(order);
     }
 
@@ -25,7 +26,7 @@ class $modify(MyOptionsLayer, OptionsLayer) {
 
         auto optionsMenu = m_mainLayer->getChildByID("options-menu");
         if (optionsMenu) {
-            if (optionsMenu->getChildByID("graphics-button")) return;
+            //if (optionsMenu->getChildByID("graphics-button")) return;
 
             auto songsBtn = optionsMenu->getChildByID("songs-button");
             if (songsBtn) {
@@ -58,9 +59,6 @@ class $modify(MyOptionsLayer, OptionsLayer) {
             updateOrder(optionsMenu, "rate-button", 4);
             updateOrder(optionsMenu, "parental-button", 5);
             updateOrder(optionsMenu, "help-button", 6);
-
-            optionsMenu->m_bReorderChildDirty = true;
-            optionsMenu->sortAllChildren();
 
             optionsMenu->updateLayout();
         }

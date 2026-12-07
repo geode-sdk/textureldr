@@ -59,7 +59,9 @@ class $modify(MyOptionsLayer, OptionsLayer) {
             updateOrder(optionsMenu, "parental-button", 5);
             updateOrder(optionsMenu, "help-button", 6);
 
+            optionsMenu->m_bReorderChildDirty = true;
             optionsMenu->sortAllChildren();
+
             optionsMenu->updateLayout();
         }
     }

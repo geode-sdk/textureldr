@@ -1,6 +1,6 @@
 {
 	"geode": "6.1.0",
-	"version": "1.11.0",
+	"version": "1.12.0",
 	"gd": {
 		"win": "2.2091",
 		"android": "2.2091",
@@ -26,6 +26,6 @@
 		]
 	},
 	"dependencies": {
-		"geode.node-ids": "1.20.1"
+		"geode.node-ids": "1.25.1"
 	}
 }

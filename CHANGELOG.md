@@ -1,4 +1,8 @@
 # Changelog
+## 1.12.0
+* Improve 2.2091 support for mobile (thanks @Alphalaneous)
+* Modernize UI code
+
 ## 1.11.0
 * Update to GD 2.2091 and Geode 6.0.0
 * Restore vanilla behavior of falling back to HD and non-HD plists if UHD is not found at all
